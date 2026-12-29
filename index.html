@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tarangini Packaging | Financial Story</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="./css/styles.css">
+
+    <!-- Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <span class="logo-icon">T</span>
+                <span>Tarangini<span class="logo-light"> Insights</span></span>
+            </div>
+
+           <nav>
+    <a href="#overview">Overview</a>
+    <a href="#financials">Financials</a>
+    <a href="#timeline">Timeline</a>
+    <a href="#insights">Insights</a>
+    <a href="#data-quality">Data Quality</a>
+    <a href="#filings">Filings</a>
+</nav>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Company Introduction -->
+        <section class="hero-section" id="overview">
+    <div class="container hero-content">
+
+        <div class="company-symbol">T</div>
+
+        <div class="company-information">
+
+            <p class="eyebrow">COMPANY PROFILE</p>
+
+            <h1 id="companyName">
+                Loading company name...
+            </h1>
+
+            <p class="hero-description">
+                Company Story & Financial Analysis
+            </p>
+
+            <div class="company-meta">
+                <span id="incorporationDate">
+                    Incorporated: Loading...
+                </span>
+
+                <span id="headerFilingCount">
+                    Total Filings: Loading...
+                </span>
+
+                <span>
+                    Period: FY 2016–17 to FY 2024–25
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+        <!-- Financial Snapshot -->
+      <section class="section snapshot-section" id="snapshot">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <p class="eyebrow">FINANCIAL OVERVIEW</p>
+            <h2>Company Performance</h2>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card revenue-card">
+                <p class="stat-label">Latest Revenue</p>
+                <h3 id="latestRevenue">--</h3>
+                <p class="stat-note">FY 2024–25</p>
+            </div>
+
+            <div class="stat-card profit-card">
+                <p class="stat-label">Latest Profit</p>
+                <h3 id="latestProfit">--</h3>
+                <p class="stat-note">FY 2024–25</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Revenue Growth</p>
+                <h3 id="revenueGrowth">--</h3>
+                <p class="stat-note" id="revenueGrowthNote">Previous-year base was unusually low; verify source figures.</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Profit Growth</p>
+                <h3 id="profitGrowth">--</h3>
+                <p class="stat-note" id="profitGrowthNote">Previous-year base was unusually low; verify source figures.</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Total Filings</p>
+                <h3 id="totalFilings">--</h3>
+                <p class="stat-note">Available records</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Latest Financial Year</p>
+                <h3 id="latestFinancialYear">--</h3>
+                <p class="stat-note">Latest accounts available</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- Financial Performance -->
+        <section class="section section-light" id="financials">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">FINANCIAL PERFORMANCE</p>
+                    <h2>Understanding the Numbers</h2>
+                    <p>Track revenue, profit and business performance over the years.</p>
+                </div>
+
+                <div class="chart-grid">
+
+    <div class="chart-card">
+        <h3>Revenue Trend (₹ Crores)</h3>
+        <p>Year-wise revenue performance.</p>
+
+        <div class="chart-container">
+            <canvas id="revenueChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-card">
+        <h3>Profit Trend (₹ Crores)</h3>
+        <p>Year-wise profit and loss performance.</p>
+
+        <div class="chart-container">
+            <canvas id="profitChart"></canvas>
+        </div>
+    </div>
+
+
+
+
+                </div>
+
+                <div class="financial-table-card">
+                    <div class="table-section-heading">
+                        <h3>Year-wise Financial Summary</h3>
+                        <p>Amounts are shown in ₹ Crores. A missing year means no accounts filing was supplied.</p>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="filing-table financial-table">
+                            <thead>
+                                <tr>
+                                    <th>Financial Year</th>
+                                    <th>Revenue</th>
+                                    <th>Profit / Loss</th>
+                                    <th>Revenue Growth</th>
+                                    <th>Profit Growth</th>
+                                    <th>Record Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="financialTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Company Timeline -->
+        <section class="section dashboard-details">
+
+    <div class="container">
+
+        <div class="bottom-grid">
+
+            <!-- Company Timeline -->
+            <div class="bottom-card" id="timeline">
+
+                <h2>Company Timeline</h2>
+
+                <div id="timelineContainer">
+                    <!-- Timeline generated using JavaScript -->
+                </div>
+
+            </div>
+
+
+            <!-- Key Business Insights -->
+            <div class="bottom-card" id="insights">
+
+                <h2>Key Insights</h2>
+
+                <div id="insightsContainer">
+                    <!-- Insights generated using JavaScript -->
+                </div>
+
+            </div>
+
+
+            <!-- Data Quality Report -->
+            <div class="bottom-card" id="data-quality">
+
+                <h2>Data Quality Report</h2>
+
+                <div id="dataQualityContainer">
+                    <!-- Data quality generated using JavaScript -->
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+        <!-- Directors, Shares and Loans -->
+        <section class="section section-light" id="governance">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">COMPANY STRUCTURE</p>
+                    <h2>Directors, Shares and Loans</h2>
+                    <p>Understand the available ownership and management records.</p>
+                </div>
+
+                <div class="info-grid">
+
+                    <div class="info-card">
+                        <h3>Directors</h3>
+                        <div id="directorsContainer">
+                            <!-- Director information will be added using JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Share Information</h3>
+                        <div id="sharesContainer">
+                            <!-- Share information will be added using JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Loan Information</h3>
+                        <div id="loansContainer">
+                            <!-- Loan information will be added using JavaScript -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- Filing History -->
+        <section class="section section-light" id="filings">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">RECORDS AND DOCUMENTS</p>
+                    <h2>Complete Filing History</h2>
+                    <p>Explore the available company filings and their details.</p>
+                </div>
+
+                <div class="filing-controls">
+                    <input
+                        type="search"
+                        id="filingSearch"
+                        placeholder="Search by ID, filing type, date or details..."
+                        aria-label="Search company filings"
+                    >
+
+                    <select id="filingFilter" aria-label="Filter filings by type">
+                        <option value="all">All Filing Types</option>
+                        <option value="Accounts">Accounts</option>
+                        <option value="Annual return">Annual Return</option>
+                        <option value="Incorporation">Incorporation</option>
+                        <option value="Share allotment">Share Allotment</option>
+                        <option value="Loan registered">Loan Registered</option>
+                        <option value="Loan repaid">Loan Repaid</option>
+                        <option value="Director joined">Director Joined</option>
+                        <option value="Director left">Director Left</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="filing-table">
+                        <thead>
+                            <tr>
+                                <th>Filing ID</th>
+                                <th>Filing Type</th>
+                                <th>Filing Date</th>
+                                <th>Financial Year</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="filingTableBody">
+                            <!-- Filing records will be added using JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <p id="filingCount" class="filing-count"></p>
+            </div>
+        </section>
+
+
+        <!-- Methodology -->
+        <!-- <section class="section" id="methodology">
+            <div class="container">
+                <div class="section-heading"> -->
+                    <!-- <p class="eyebrow">HOW TO READ THIS REPORT</p> -->
+                    <!-- <h2>Data and Methodology</h2> -->
+                </div>
+
+                <!-- <div class="methodology-card">
+                    <p><strong>Source:</strong> This report is generated from the supplied JSON filing dataset. The company and all figures are fictional and intended only for demonstration.</p>
+                    <ul class="methodology-list">
+                        <li><strong>Common unit:</strong> Rupees are divided by 10,000,000; lakhs by 100; crores are kept unchanged. All financial comparisons are displayed in ₹ Crores.</li>
+                        <li><strong>Duplicate filing:</strong> Filing dates are normalized to YYYY-MM-DD before comparison. The repeated S1081 Accounts record is excluded from financial calculations, labelled as a duplicate in filing history, and retained in the original record list.</li>
+                        <li><strong>Revised accounts:</strong> Where more than one non-duplicate Accounts filing exists for a financial year, the record marked “Revised” is selected. Therefore, S1171 is used for FY 2021–22 instead of S1166; both remain in filing history.</li>
+                        <li><strong>Missing year:</strong> FY 2020–21 has no Accounts filing in the supplied data. It is shown as “Not reported”, represented as null in the charts, and never treated as zero. Growth is not calculated across a missing year.</li>
+                        <li><strong>Growth calculation:</strong> Growth = ((current year − previous year) ÷ previous year) × 100. Revenue growth is calculated only when the previous revenue is positive. Profit percentage growth is shown only when both years have positive profit; loss/profit transitions are described separately.</li>
+                        <li><strong>Data quality checks:</strong> Unusually large percentage changes and filing chronology conflicts are flagged for review. The dashboard does not alter source values or infer missing records.</li>
+                    </ul> 
+                </div> -->
+            <!-- </div>
+        </section> -->
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Tarangini Insights | Company Financial Story</p>
+            <p>Demonstration project using fictional company data.</p>
+        </div>
+    </footer>
+
+
+    <!-- Main JavaScript -->
+    <script src="./js/app.js"></script>
+
+</body>
+</html>
